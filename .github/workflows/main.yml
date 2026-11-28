@@ -10,6 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Descomprimir el proyecto
+        run: |
+          mkdir project
+          unzip -q ./*.zip -d project
+          echo "Archivos del proyecto:"
+          find project/src -name '*.java' | sort
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,9 +27,10 @@ jobs:
           gradle-version: 9.6.0
 
       - name: Build
+        working-directory: project
         run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: enhanced-backpack
-          path: build/libs/*.jar
+          path: project/build/libs/*.jar
